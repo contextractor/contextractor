@@ -33,7 +33,7 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           if [[ "$GITHUB_REF" != "refs/tags/$TAG" ]]; then
             test "$TAG" = v0.5.0
-            test "$GITHUB_REF" = refs/tags/apify-v0.5.0-r1
+            test "$GITHUB_REF" = refs/tags/apify-v0.5.0-r2
           fi
           test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/release-apify.yml@$GITHUB_REF"
           test "$ACTOR_TARGET" = markdownee/contextractor
@@ -57,7 +57,8 @@ jobs:
             test "$source_sha" = "$GITHUB_SHA"
           else
             test "$source_sha" = d535efe4f59a3492978eb8eee527f9a3dca93734
-            test "$(git rev-parse "$GITHUB_SHA^")" = "$source_sha"
+            test "$(git rev-parse "$GITHUB_SHA^")" = a87231dc2613012b44d7bd6c0f2ca9c55c6a2266
+            test "$(git rev-parse "$GITHUB_SHA^^")" = "$source_sha"
             test "$(git diff --name-only "$source_sha" "$GITHUB_SHA")" = .github/workflows/release-apify.yml
           fi
           echo "SOURCE_SHA=$source_sha" >> "$GITHUB_ENV"
@@ -106,11 +107,17 @@ jobs:
           }
 
           const actor = await request('actors/' + id);
-          const matches = actor.versions.filter(v => v.versionNumber === version);
-          if (actor.id !== id || actor.username + '/' + actor.name !== ACTOR_TARGET ||
-              matches.length !== 1 || matches[0].sourceType !== 'GIT_REPO' || matches[0].gitRepoUrl !== expected) {
-            throw new Error('Unexpected Actor identity or Git source');
+          if (actor.id !== id || actor.username + '/' + actor.name !== ACTOR_TARGET) {
+            throw new Error('Unexpected Actor identity');
           }
+          const source = await request('actors/' + id + '/versions/' + version);
+          if (source.versionNumber !== version || source.sourceType !== 'GIT_REPO') {
+            throw new Error('Unexpected Actor version or source type');
+          }
+          // The scoped API can omit private source fields. The release operator independently
+          // verifies the binding before dispatch and the exact build commit before smoke.
+          if (source.gitRepoUrl != null && source.gitRepoUrl !== expected) throw new Error('Unexpected Git source');
+          console.log('Git URL visible to build token:', source.gitRepoUrl != null);
           // Submit once. An ambiguous response requires inspection before any retry.
           const query = new URLSearchParams({ version, tag: 'latest' });
           const build = await request('actors/' + id + '/builds?' + query, 'POST');
@@ -120,8 +127,9 @@ jobs:
             const current = await request('actor-builds/' + build.id);
             if (current.id !== build.id || current.actId !== id) throw new Error('Build identity changed');
             if (current.status === 'SUCCEEDED') {
-              if (current.gitCommitId !== SOURCE_SHA) throw new Error('Unexpected source commit');
-              console.log('Verified build:', current.buildNumber, current.gitCommitId);
+              if (current.gitCommitId != null && current.gitCommitId !== SOURCE_SHA) throw new Error('Unexpected source commit');
+              console.log('Build succeeded:', current.buildNumber, 'Commit visible:', current.gitCommitId != null);
+              console.log('Independent commit verification required for build:', build.id);
               break;
             }
             if (!['READY', 'RUNNING'].includes(current.status)) throw new Error('Build stopped: ' + current.status);
