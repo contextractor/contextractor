@@ -1,6 +1,6 @@
 {
   "name": "contextractor",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Standalone CLI and npm library for Contextractor. Built on Mozilla Readability and Crawlee.",
   "keywords": [
     "web-scraping",

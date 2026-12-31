@@ -1,6 +1,6 @@
 {
   "name": "@contextractor/apify",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Apify Actor that crawls websites and extracts main-content text. Built on Mozilla Readability and Crawlee.",
   "type": "module",

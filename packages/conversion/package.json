@@ -1,6 +1,6 @@
 {
   "name": "@contextractor/conversion",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Converts one cleaned-HTML string into Contextractor's txt, markdown, json, and html output formats.",
   "type": "module",
