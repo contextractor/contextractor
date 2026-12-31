@@ -9,7 +9,7 @@ import { z } from 'zod';
  * Crawl-provenance fields are nested under `crawl` (apify/website-content-crawler
  * style). Crawl-EVENT timestamps use `*Time` (`crawl.loadedTime`, `crawledTime`);
  * content-metadata dates use `*At` (`metadata.publishedAt`). Metadata field names
- * align with the upstream trafilatura fields.
+ * preserve the legacy metadata record shape.
  */
 
 /**
@@ -46,7 +46,7 @@ const Metadata = z
     author: z.string().nullable().describe('Content author'),
     publishedAt: z.string().nullable().describe('ISO 8601 publication date'),
     description: z.string().nullable().describe('Page description or summary'),
-    siteName: z.string().nullable().describe('Site name (sitename in trafilatura)'),
+    siteName: z.string().nullable().describe('Site name reported by Mozilla Readability'),
     languageCode: z.string().nullable().describe('Detected content language code (ISO 639)'),
   })
   .describe('Extracted page metadata');

@@ -1,5 +1,5 @@
 {
-  "title": "Contextractor",
+  "title": "Contextractor input",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -22,7 +22,12 @@
       "description": "Browser engine or HTTP client for crawling. playwright-adaptive automatically switches between browser and HTTP client per page. cheerio uses raw HTTP only (fastest, no JS).",
       "editor": "select",
       "default": "playwright-adaptive",
-      "enum": ["playwright-adaptive", "playwright-firefox", "playwright-chromium", "cheerio"],
+      "enum": [
+        "playwright-adaptive",
+        "playwright-firefox",
+        "playwright-chromium",
+        "cheerio"
+      ],
       "enumTitles": [
         "Adaptive switching (Recommended)",
         "Headless browser (Firefox+Playwright)",
@@ -80,7 +85,11 @@
       "description": "Deduplication level applied on top of Crawlee's built-in URL deduplication. standard (default): skip pages whose <link rel=\"canonical\"> was already extracted, across all handler types. aggressive: also skip pages whose extracted text content matches a previously extracted page. minimal: disable additional deduplication — only Crawlee's built-in URL dedup remains active.",
       "editor": "select",
       "default": "standard",
-      "enum": ["minimal", "standard", "aggressive"],
+      "enum": [
+        "minimal",
+        "standard",
+        "aggressive"
+      ],
       "enumTitles": [
         "Minimal — Crawlee URL dedup only",
         "Standard — + canonical URL (default)",
@@ -168,10 +177,15 @@
       "sectionCaption": "Content extraction",
       "title": "Extraction mode",
       "type": "string",
-      "description": "Extraction mode. precision minimizes noise (may miss some content); recall maximizes content (may include noise); balanced is the default; keep skips main-content extraction entirely and just sanitizes the whole document, keeping boilerplate (no page type or confidence).",
+      "description": "Mozilla Readability character thresholds: precision=1000, balanced=500, recall=100. These are heuristic settings. keep skips article extraction and sanitizes the whole body. No classifier or confidence score is produced.",
       "editor": "select",
       "default": "balanced",
-      "enum": ["precision", "balanced", "recall", "keep"],
+      "enum": [
+        "precision",
+        "balanced",
+        "recall",
+        "keep"
+      ],
       "enumTitles": [
         "Precision (less noise)",
         "Balanced (default)",
@@ -182,7 +196,7 @@
     "includeComments": {
       "title": "Include comments",
       "type": "boolean",
-      "description": "Include HTML comments in the extracted text.",
+      "description": "Retain reader-comment containers for Readability to consider. False removes common comment containers; detection is heuristic. HTML comments are always removed.",
       "editor": "checkbox",
       "default": true
     },
@@ -196,7 +210,7 @@
     "includeImages": {
       "title": "Include images",
       "type": "boolean",
-      "description": "Include image alt text and captions in the extracted text.",
+      "description": "Retain images and figure captions. Image URLs appear in HTML and Markdown; alt text appears in plain text.",
       "editor": "checkbox",
       "default": false
     },
@@ -220,7 +234,9 @@
       "type": "array",
       "description": "What to save and where, as `format-destination` tokens. Format is one of `txt`, `markdown`, `json`, `html`, `original` (raw page HTML before extraction); destination is `dataset` (inline in the dataset record) or `kvs` (a blob in the key-value store). List a format twice to save it to both, e.g. `markdown-dataset markdown-kvs`. Saving `original` or `html` (large content) to the dataset is not recommended — it risks out-of-memory on large pages; prefer `kvs`.",
       "editor": "select",
-      "default": ["markdown-kvs"],
+      "default": [
+        "markdown-kvs"
+      ],
       "items": {
         "type": "string",
         "enum": [
@@ -288,8 +304,16 @@
       "description": "Proxy rotation strategy. recommended automatically picks the best proxies. per-request uses a new proxy for each request. until-failure uses one proxy until it fails.",
       "editor": "select",
       "default": "recommended",
-      "enum": ["recommended", "per-request", "until-failure"],
-      "enumTitles": ["Recommended", "Rotate per request", "Use until failure"]
+      "enum": [
+        "recommended",
+        "per-request",
+        "until-failure"
+      ],
+      "enumTitles": [
+        "Recommended",
+        "Rotate per request",
+        "Use until failure"
+      ]
     },
     "sessionPoolName": {
       "title": "Session pool name",
@@ -357,8 +381,18 @@
       "description": "When to consider navigation finished. networkidle waits for 500ms of network silence (best for JS-heavy SPAs, slower); load waits for the load event (default, good for most articles); domcontentloaded is fastest but may fire before client-side rendering completes; commit fires when network response is received and the document has started loading.",
       "editor": "select",
       "default": "load",
-      "enum": ["load", "domcontentloaded", "networkidle", "commit"],
-      "enumTitles": ["Load event", "DOM content loaded", "Network idle", "Commit"]
+      "enum": [
+        "load",
+        "domcontentloaded",
+        "networkidle",
+        "commit"
+      ],
+      "enumTitles": [
+        "Load event",
+        "DOM content loaded",
+        "Network idle",
+        "Commit"
+      ]
     },
     "headless": {
       "title": "Headless mode",
@@ -405,5 +439,7 @@
       "default": false
     }
   },
-  "required": ["startUrls"]
+  "required": [
+    "startUrls"
+  ]
 }

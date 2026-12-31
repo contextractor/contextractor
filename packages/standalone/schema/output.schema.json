@@ -19,73 +19,56 @@
           "type": "object",
           "properties": {
             "title": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Page title"
+              "description": "Page title",
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "author": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Content author"
+              "description": "Content author",
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "publishedAt": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "ISO 8601 publication date"
+              "description": "ISO 8601 publication date",
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Page description or summary"
+              "description": "Page description or summary",
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "siteName": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Site name (sitename in trafilatura)"
+              "description": "Site name reported by Mozilla Readability",
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "languageCode": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Detected content language code (ISO 639)"
+              "description": "Detected content language code (ISO 639)",
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
-          "required": ["title", "author", "publishedAt", "description", "siteName", "languageCode"],
+          "required": [
+            "title",
+            "author",
+            "publishedAt",
+            "description",
+            "siteName",
+            "languageCode"
+          ],
           "additionalProperties": false,
           "description": "Extracted page metadata"
         },
@@ -113,18 +96,20 @@
               "description": "Link distance from a start URL (0 for start URLs)"
             },
             "referrerUrl": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The linking page URL, or null for start URLs"
+              "description": "The linking page URL, or null for start URLs",
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
-          "required": ["loadedUrl", "loadedTime", "httpStatusCode", "depth", "referrerUrl"],
+          "required": [
+            "loadedUrl",
+            "loadedTime",
+            "httpStatusCode",
+            "depth",
+            "referrerUrl"
+          ],
           "additionalProperties": false,
           "description": "Crawl provenance for this page"
         },
@@ -154,7 +139,10 @@
               "type": "string"
             }
           },
-          "required": ["hash", "bytes"],
+          "required": [
+            "hash",
+            "bytes"
+          ],
           "additionalProperties": false,
           "description": "The raw page HTML. \"hash\" and \"bytes\" are always present. When an \"original-*\" token is in save, the raw HTML is included as \"content\" (an \"original-dataset\" token) and/or referenced by \"key\"/\"url\" (an \"original-kvs\" token)."
         },
@@ -185,7 +173,10 @@
               "type": "string"
             }
           },
-          "required": ["hash", "bytes"],
+          "required": [
+            "hash",
+            "bytes"
+          ],
           "additionalProperties": false
         },
         "markdown": {
@@ -215,7 +206,10 @@
               "type": "string"
             }
           },
-          "required": ["hash", "bytes"],
+          "required": [
+            "hash",
+            "bytes"
+          ],
           "additionalProperties": false
         },
         "json": {
@@ -245,7 +239,10 @@
               "type": "string"
             }
           },
-          "required": ["hash", "bytes"],
+          "required": [
+            "hash",
+            "bytes"
+          ],
           "additionalProperties": false
         },
         "html": {
@@ -275,11 +272,20 @@
               "type": "string"
             }
           },
-          "required": ["hash", "bytes"],
+          "required": [
+            "hash",
+            "bytes"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["url", "status", "metadata", "crawl", "original"],
+      "required": [
+        "url",
+        "status",
+        "metadata",
+        "crawl",
+        "original"
+      ],
       "additionalProperties": false
     },
     {
@@ -298,18 +304,16 @@
           "type": "object",
           "properties": {
             "loadedUrl": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "The URL that was loaded before failure, or null if navigation never completed"
+              "description": "The URL that was loaded before failure, or null if navigation never completed",
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
-          "required": ["loadedUrl"],
+          "required": [
+            "loadedUrl"
+          ],
           "additionalProperties": false,
           "description": "Crawl provenance for this page"
         },
@@ -331,7 +335,14 @@
           "description": "ISO 8601 timestamp when the failed request was abandoned"
         }
       },
-      "required": ["url", "status", "crawl", "errors", "retryCount", "crawledTime"],
+      "required": [
+        "url",
+        "status",
+        "crawl",
+        "errors",
+        "retryCount",
+        "crawledTime"
+      ],
       "additionalProperties": false
     },
     {
@@ -348,11 +359,22 @@
         },
         "skipReason": {
           "type": "string",
-          "enum": ["robotsTxt", "limit", "enqueueLimit", "filters", "redirect", "depth"],
+          "enum": [
+            "robotsTxt",
+            "limit",
+            "enqueueLimit",
+            "filters",
+            "redirect",
+            "depth"
+          ],
           "description": "Why the URL was skipped"
         }
       },
-      "required": ["url", "status", "skipReason"],
+      "required": [
+        "url",
+        "status",
+        "skipReason"
+      ],
       "additionalProperties": false
     }
   ]

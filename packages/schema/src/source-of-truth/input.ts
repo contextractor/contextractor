@@ -223,7 +223,7 @@ export const ContextractorInput = z.object({
     .enum(['precision', 'balanced', 'recall', 'keep'])
     .default('balanced')
     .describe(
-      'Extraction mode. precision minimizes noise (may miss some content); recall maximizes content (may include noise); balanced is the default; keep skips main-content extraction entirely and just sanitizes the whole document, keeping boilerplate (no page type or confidence).',
+      'Mozilla Readability character thresholds: precision=1000, balanced=500, recall=100. These are heuristic settings. keep skips article extraction and sanitizes the whole body. No classifier or confidence score is produced.',
     )
     .meta({ title: 'Extraction mode' })
     .register(apifyRegistry, {
@@ -240,7 +240,9 @@ export const ContextractorInput = z.object({
   includeComments: z
     .boolean()
     .default(true)
-    .describe('Include HTML comments in the extracted text.')
+    .describe(
+      'Retain reader-comment containers for Readability to consider. False removes common comment containers; detection is heuristic. HTML comments are always removed.',
+    )
     .meta({ title: 'Include comments' }),
 
   includeTables: z
@@ -252,7 +254,9 @@ export const ContextractorInput = z.object({
   includeImages: z
     .boolean()
     .default(false)
-    .describe('Include image alt text and captions in the extracted text.')
+    .describe(
+      'Retain images and figure captions. Image URLs appear in HTML and Markdown; alt text appears in plain text.',
+    )
     .meta({ title: 'Include images' }),
 
   includeLinks: z

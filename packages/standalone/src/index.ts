@@ -1,4 +1,9 @@
-export { SAVE_FORMATS, type SaveFormat } from '@contextractor/crawler';
+export {
+  type ExtractionResult,
+  SAVE_FORMATS,
+  type SaveFormat,
+  type Sink,
+} from '@contextractor/crawler';
 export type { DatasetContent } from 'crawlee';
 export { Configuration, Dataset, KeyValueStore } from 'crawlee';
 export { buildProgram, isMainEntry, runCli } from './cliProgram.js';

@@ -1,8 +1,8 @@
 {
   "name": "@contextractor/extraction",
-  "version": "0.4.14",
+  "version": "0.5.0",
   "private": true,
-  "description": "Pure TypeScript content-extraction package backed by the Trafilatura Core engine.",
+  "description": "Pure TypeScript content-extraction package backed by the Mozilla Readability engine.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,16 +12,22 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@contextractor/conversion": "workspace:*",
-    "trafilaturacore": "0.0.0-alpha.0"
+    "@mozilla/readability": "^0.6.0",
+    "dompurify": "^3.5.3",
+    "jsdom": "^27.4.0"
   },
   "devDependencies": {
-    "@types/node": "^26.1.0",
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^26.6.5",
     "typescript": "^6.0.3"
   }
 }

@@ -11,7 +11,7 @@ tools/contextractor/platform-test-runner/test-suites-output/
 # Node
 node_modules/
 package-lock.json
-pnpm-lock.yaml
+!pnpm-lock.yaml
 *.tsbuildinfo
 .turbo/
 dist/
@@ -20,12 +20,15 @@ dist-types/
 # Python wrapper: flattened CLI tree staged for wheel builds (pnpm deploy output)
 /_cli_deploy/
 
-# Cargo
-target/
-
-# napi-rs local prebuild artifacts (cross-platform prebuilds under
-# packages/extraction/native/npm/<platform>/ are tracked).
-packages/extraction/native/*.node
+# Python build and test outputs
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+packages/standalone-python/src/contextractor/_vendor/
+packages/standalone-python/LICENSE
+packages/standalone-python/NOTICE
+packages/standalone-python/THIRD-PARTY-NOTICES.txt
 
 # OS
 .DS_Store

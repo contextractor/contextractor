@@ -5,7 +5,7 @@ URLs and write clean main-content text (txt/markdown/json/html) to a directory,
 then return an :class:`ExtractSummary` of per-status counts. ``extract_one``
 and ``aextract_one`` crawl exactly one URL and return the extracted content as
 values (a ``str`` for one format, a ``dict[str, str]`` for several). Python
-loads no JavaScript and no native ``.node`` — Node does. Provision browsers
+starts Node for extraction and conversion. Provision browsers
 once with ``python -m contextractor install``.
 """
 

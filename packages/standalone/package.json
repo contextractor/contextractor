@@ -1,7 +1,7 @@
 {
   "name": "contextractor",
-  "version": "0.4.14",
-  "description": "Standalone CLI and npm library for Contextractor. Built on Trafilatura Core and Crawlee.",
+  "version": "0.5.0",
+  "description": "Standalone CLI and npm library for Contextractor. Built on Mozilla Readability and Crawlee.",
   "keywords": [
     "web-scraping",
     "web-crawler",
@@ -10,7 +10,6 @@
     "main-content",
     "boilerplate-removal",
     "readability",
-    "trafilatura",
     "crawlee",
     "playwright",
     "cheerio",
@@ -26,8 +25,8 @@
     "url": "git+https://github.com/contextractor/contextractor.git",
     "directory": "packages/standalone"
   },
-  "homepage": "https://www.contextractor.com",
-  "funding": "https://www.contextractor.com",
+  "homepage": "https://github.com/contextractor/contextractor",
+  "funding": "https://github.com/contextractor/contextractor",
   "bugs": {
     "url": "https://github.com/contextractor/contextractor/issues"
   },
@@ -50,9 +49,13 @@
     "./schema/field-presentation.json": "./schema/field-presentation.json",
     "./schema/format-presentation.json": "./schema/format-presentation.json"
   },
-  "files": ["dist", "schema", "README.md"],
+  "files": [
+    "dist",
+    "schema",
+    "README.md"
+  ],
   "engines": {
-    "node": ">=22"
+    "node": "^22.12.0 || >=24.0.0"
   },
   "scripts": {
     "build": "tsup && pnpm run build:types",
@@ -60,21 +63,23 @@
     "build:types": "tsc -p tsconfig.dts.json && api-extractor run --local"
   },
   "dependencies": {
-    "@ghostery/adblocker-playwright": "^2.18.1",
-    "@joplin/turndown-plugin-gfm": "^1.0.67",
+    "@ghostery/adblocker-playwright": "^2.20.1",
+    "@joplin/turndown-plugin-gfm": "^1.0.68",
     "@mixmark-io/domino": "^2.2.0",
+    "@mozilla/readability": "^0.6.0",
     "commander": "^15.0.0",
-    "crawlee": "^3.17.0",
+    "crawlee": "^3.18.2",
+    "dompurify": "^3.5.3",
+    "jsdom": "^27.4.0",
     "playwright": "^1.61.1",
-    "trafilaturacore": "0.0.0-alpha.0",
     "turndown": "^7.2.4",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@contextractor/crawler": "workspace:*",
     "@contextractor/schema": "workspace:*",
-    "@microsoft/api-extractor": "^7.58.9",
-    "@types/node": "^26.1.0",
+    "@microsoft/api-extractor": "^7.59.4",
+    "@types/node": "^26.6.5",
     "tsup": "^8.5.1",
     "typescript": "^6.0.3"
   }

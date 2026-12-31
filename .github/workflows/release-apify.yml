@@ -1,74 +1,93 @@
 name: release-apify
 
-# Builds and deploys the Contextractor Apify Actor (packages/apify-actor)
-# to the Apify platform.
-#
-# The Actor's Dockerfile builds the whole pnpm workspace — its `.actor/actor.json`
-# sets `dockerContextDir` to the repo root and `dockerfile: ./Dockerfile`, so
-# `apify push` uploads the repo as the build context and Apify builds the image
-# on-platform (staging a self-contained bundle; `.node` prebuilds ship via the
-# committed native packages, so no Rust toolchain is needed in the image).
-#
-# This is the prod-deploy path for the public `contextractor` mirror. The package
-# source is the one-way sync target from the `tools` dev repo, so deploy only after
-# the mirror's working tree carries the intended source. The TEST actor is deployed
-# separately from the `tools` repo (distributed-packages/contextractor).
-#
-# Requires the `APIFY_TOKEN` repository secret (an Apify API token with deploy
-# rights to the target Actor). The Actor target is taken from `.actor/actor.json`;
-# override it with the optional `actor` input for a one-off target.
-
+# Manual production workflow for the public standalone repository.
+# It is inert beneath the engine directory in the legacy repository.
 on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Git ref to deploy (branch, tag, or SHA)"
+        description: Approved release tag
         required: true
-        default: main
         type: string
       actor:
-        description: "Optional Apify Actor target (e.g. user/actor-name); blank = use .actor/actor.json"
-        required: false
-        default: ""
-        type: string
+        description: Explicit production Actor target
+        required: true
+        type: choice
+        options:
+          - markdownee/contextractor
 
 jobs:
   deploy:
-    name: build and push Actor
+    if: github.repository == 'contextractor/contextractor'
     runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ inputs.ref }}
+      ACTOR_TARGET: ${{ inputs.actor }}
     steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ inputs.ref }}
-
-      - uses: pnpm/action-setup@v5
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-
-      - name: Install dependencies
-        # pnpm-lock.yaml is not committed in this repo, so resolve fresh (no
-        # --frozen-lockfile, matching the other workflows' install strategy).
-        run: pnpm install
-
-      - name: Build the Actor (pre-flight validation)
-        # The Dockerfile rebuilds inside the image; this fails fast on a broken
-        # build before consuming Apify build minutes.
-        run: pnpm exec turbo run build --filter=@contextractor/apify
-
-      - name: Install the Apify CLI
-        run: npm install -g apify-cli
-
-      - name: Push to Apify
-        working-directory: packages/apify-actor
-        env:
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          ACTOR_TARGET: ${{ inputs.actor }}
+      - name: Require the approved release tag
         run: |
           set -euo pipefail
-          if [ -n "$ACTOR_TARGET" ]; then
-            apify push "$ACTOR_TARGET" --no-prompt
-          else
-            apify push --no-prompt
-          fi
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF" = "refs/tags/$TAG"
+          test "$GITHUB_WORKFLOW_REF" = "$GITHUB_REPOSITORY/.github/workflows/release-apify.yml@$GITHUB_REF"
+          test "$ACTOR_TARGET" = markdownee/contextractor
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release identity
+        run: |
+          set -euo pipefail
+          VERSION=$(jq -er .version package.json)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REPOSITORY" = contextractor/contextractor
+          test "$GITHUB_REF" = "refs/tags/v$VERSION"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$GITHUB_SHA"
+          jq -e '.name == "contextractor" and .dockerContextDir == "../../.." and .dockerfile == "./Dockerfile"' packages/apify-actor/.actor/actor.json
+          for file in LICENSE NOTICE THIRD-PARTY-NOTICES.txt packages/apify-actor/{Dockerfile,README.md,.actor/{input,output,dataset,key_value_store}_schema.json}; do
+            test -s "$file"
+          done
+          for file in packages/*/package.json; do
+            test "$(jq -er .version "$file")" = "$VERSION"
+          done
+          grep -Fx "version = \"$VERSION\"" packages/standalone-python/pyproject.toml
+          test "$(jq -er .version packages/apify-actor/.actor/actor.json)" = "${VERSION%.*}"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - name: Build release workspace
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Install pinned Apify CLI
+        run: npm install -g apify-cli@1.7.0
+      - name: Build the verified Git-connected Actor version
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$APIFY_TOKEN"
+          apify login --token "$APIFY_TOKEN"
+          version=$(jq -er .version packages/apify-actor/.actor/actor.json)
+          expected="https://github.com/contextractor/contextractor.git#$TAG:packages/apify-actor"
+          apify actors info "$ACTOR_TARGET" --json | jq -e --arg url "$expected" --arg version "$version" '
+            .id == "G1As0OV77LoHCPlCW" and .username == "markdownee" and .name == "contextractor" and
+            ([.versions[] | select(.versionNumber == $version and .sourceType == "GIT_REPO" and .gitRepoUrl == $url)] | length == 1)
+          ' > /dev/null
+          apify builds create "$ACTOR_TARGET" --version "$version" --tag latest --wait --json > "$RUNNER_TEMP/actor-build.json"
+          build_id=$(jq -er '
+            select(.ok == true and .operation == "builds.create" and .waited == true and
+              .exitCode == 0 and .build.status == "SUCCEEDED") |
+            .build.id | select(type == "string" and length > 0)
+          ' "$RUNNER_TEMP/actor-build.json")
+          apify builds info "$build_id" --json | jq -e --arg sha "$GITHUB_SHA" --arg id "$build_id" '
+            select(.id == $id and .actId == "G1As0OV77LoHCPlCW" and .status == "SUCCEEDED" and .gitCommitId == $sha) |
+            {id, buildNumber, gitCommitId, status}
+          '

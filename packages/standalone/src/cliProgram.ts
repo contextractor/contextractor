@@ -518,14 +518,14 @@ async function runExtractAction(
         parsedUrl = new URL(raw);
       } catch {
         console.error(
-          `--proxy: malformed URL "${raw}". ` +
+          `--proxy: malformed URL. ` +
             `Expected http://user:pass@host:port (also accepts https://, socks4://, socks5://).`,
         );
         process.exit(1);
       }
       if (!['http:', 'https:', 'socks4:', 'socks5:'].includes(parsedUrl.protocol)) {
         console.error(
-          `--proxy: unsupported scheme "${parsedUrl.protocol}" in "${raw}". ` +
+          `--proxy: unsupported scheme. ` +
             `Use http://, https://, socks4:// or socks5://. ` +
             `Apify Proxy configuration is only supported in the Apify Actor build.`,
         );

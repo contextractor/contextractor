@@ -35,6 +35,8 @@ README.md
 docs
 media
 scripts
+!packages/standalone-python/scripts
+!packages/standalone-python/scripts/prepare_runtime.mjs
 
 # NOTICE and LICENSE are intentionally NOT ignored — the standalone tsup build
 # copies both into its dist, and they are copied into the builder and runtime

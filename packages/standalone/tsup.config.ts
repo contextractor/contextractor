@@ -2,17 +2,7 @@ import { access, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { defineConfig } from 'tsup';
 
-/**
- * The published `contextractor` tarball must carry no `@contextractor/*`
- * runtime dependencies (the core packages are internal-only, `private: true`),
- * so this bundles them into `dist`. Public packages (crawlee, playwright,
- * commander, turndown, `trafilaturacore`, …) stay external regular
- * dependencies.
- *
- * `trafilaturacore` is one of those externals: it is an ordinary published npm
- * package that carries its own native addon inside `trafilaturacore/dist/native/`.
- * Nothing here stages a `.node` file — Contextractor ships no Rust of its own.
- */
+/** Bundle private workspace packages; public runtime dependencies remain external. */
 export default defineConfig({
   entry: { cli: 'src/cli.ts', index: 'src/index.ts' },
   format: 'esm',
@@ -38,14 +28,8 @@ export default defineConfig({
     js: "import { createRequire as __bundleCreateRequire } from 'node:module'; const require = __bundleCreateRequire(import.meta.url);",
   },
   async onSuccess() {
-    // Ship the third-party attribution NOTICE and the Apache-2.0 LICENSE text in
-    // the published tarball. `dist` is already in the package `files` allowlist, so
-    // copying them here is enough (and the PyPI wheel, which vendors this dist tree,
-    // carries them too). The NOTICE points at "(see LICENSE)", so both must ship.
-    // After the engine un-nest, NOTICE/LICENSE sit at the workspace root in BOTH
-    // repos — the public `contextractor` mirror and the `tools` source-of-truth
-    // engine workspace (`projects/contextractor-engine/`) — two levels up from this
-    // `standalone` package, so a single resolution works in both.
+    // The npm files allowlist includes dist; Python stages the same built tree.
+    // Legal inputs are authored at the engine root, two levels above this package.
     const resolveDoc = async (name: string) => {
       const candidate = path.join(__dirname, '..', '..', name); // workspace root
       try {
@@ -57,5 +41,9 @@ export default defineConfig({
     };
     await copyFile(await resolveDoc('NOTICE'), path.join(__dirname, 'dist', 'NOTICE'));
     await copyFile(await resolveDoc('LICENSE'), path.join(__dirname, 'dist', 'LICENSE'));
+    await copyFile(
+      await resolveDoc('THIRD-PARTY-NOTICES.txt'),
+      path.join(__dirname, 'dist', 'THIRD-PARTY-NOTICES.txt'),
+    );
   },
 });

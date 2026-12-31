@@ -7,34 +7,38 @@
     },
     "status": {
       "type": "string",
-      "enum": ["success", "failed", "skipped"],
+      "enum": [
+        "success",
+        "failed",
+        "skipped"
+      ],
       "description": "Record outcome discriminator"
     },
     "metadata": {
       "type": "object",
       "properties": {
         "title": {
-          "type": "string",
+          "type": "object",
           "description": "Page title"
         },
         "author": {
-          "type": "string",
+          "type": "object",
           "description": "Content author"
         },
         "publishedAt": {
-          "type": "string",
+          "type": "object",
           "description": "ISO 8601 publication date"
         },
         "description": {
-          "type": "string",
+          "type": "object",
           "description": "Page description or summary"
         },
         "siteName": {
-          "type": "string",
-          "description": "Site name (sitename in trafilatura)"
+          "type": "object",
+          "description": "Site name reported by Mozilla Readability"
         },
         "languageCode": {
-          "type": "string",
+          "type": "object",
           "description": "Detected content language code (ISO 639)"
         }
       },
@@ -60,7 +64,7 @@
           "description": "Link distance from a start URL (0 for start URLs)"
         },
         "referrerUrl": {
-          "type": "string",
+          "type": "object",
           "description": "The linking page URL, or null for start URLs"
         }
       },
@@ -210,7 +214,14 @@
     },
     "skipReason": {
       "type": "string",
-      "enum": ["robotsTxt", "limit", "enqueueLimit", "filters", "redirect", "depth"],
+      "enum": [
+        "robotsTxt",
+        "limit",
+        "enqueueLimit",
+        "filters",
+        "redirect",
+        "depth"
+      ],
       "description": "Why the URL was skipped"
     }
   },

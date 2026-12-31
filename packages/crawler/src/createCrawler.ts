@@ -21,6 +21,7 @@ import {
   Request,
   type SitemapRequestList,
 } from 'crawlee';
+import { chromium, firefox } from 'playwright';
 import { installCookieDefences } from './browser/cookies.js';
 import { buildBrowserLaunchOptions } from './browser/launchOptions.js';
 import type { ScrollConfig } from './browser/scroll.js';
@@ -167,6 +168,7 @@ export function createContextractorCrawler(
       sink: opts.sink,
       formats,
       maxResults: opts.maxResults,
+      stopCrawler: () => crawler.stop('Max results reached.'),
       selector: opts.selector,
       maxCrawlDepth: opts.maxCrawlDepth,
       globs: opts.globs,
@@ -271,7 +273,13 @@ export function createContextractorCrawler(
   const baseOptions = {
     headless: opts.headless ?? true,
     launchContext: {
-      launchOptions,
+      launcher: launcher === 'firefox' ? firefox : chromium,
+      launchOptions: {
+        ...launchOptions,
+        // Actor images may set a global Chromium executable. Firefox must use
+        // the executable belonging to its selected Playwright browser type.
+        ...(launcher === 'firefox' ? { executablePath: firefox.executablePath() } : {}),
+      },
       ...(Object.keys(contextOptions).length > 0 ? { contextOptions } : {}),
     },
     useSessionPool,
@@ -321,6 +329,7 @@ export function createContextractorCrawler(
       sink: opts.sink,
       formats,
       maxResults: opts.maxResults,
+      stopCrawler: () => adaptiveCrawler.stop('Max results reached.'),
       selector: opts.selector,
       maxCrawlDepth: opts.maxCrawlDepth,
       globs: opts.globs,
@@ -377,6 +386,7 @@ export function createContextractorCrawler(
     scroll: opts.scroll,
     formats,
     maxResults: opts.maxResults,
+    stopCrawler: () => crawler.stop('Max results reached.'),
     selector: opts.selector,
     maxCrawlDepth: opts.maxCrawlDepth,
     globs: opts.globs,

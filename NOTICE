@@ -1,36 +1,47 @@
 Contextractor
 Copyright (c) glueo
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Contextractor's own code is licensed under the Apache License, Version 2.0
+(see LICENSE). Third-party software retains its respective terms.
 
-This product bundles and/or uses the following third-party components. Their
-licenses and required attributions are reproduced below.
+The source tree declares third-party dependencies. The npm CLI/library bundle
+contains private Contextractor modules and resolves third-party software as
+external dependencies, including Mozilla Readability, DOMPurify, JSDOM,
+Turndown, Crawlee, Playwright and Ghostery. The Python wheel redistributes the
+built CLI and its deployed Node dependencies. The Actor image also includes
+deployed dependencies and a separately maintained base image.
 
-================================================================================
-Bundled code
-================================================================================
+Where supplied, dependency-local license and notice files remain beside those
+packages. THIRD-PARTY-NOTICES.txt supplements them with missing upstream texts,
+attribution and source-availability information. Python distribution metadata
+declares the project legal files and collected dependency legal files. See each
+installed package's package.json for the version and origin of that copy.
 
-@ghostery/adblocker-playwright
-  License: Mozilla Public License 2.0 (MPL-2.0)
-  Source:  https://github.com/ghostery/adblocker
-  Used for cookie-consent / annoyance blocking in the browser crawler. MPL-2.0
-  is file-level copyleft: the unmodified Ghostery source files retain their
-  MPL-2.0 license; this product's own code remains under Apache-2.0.
+The Python wheel and Actor application repackage Playwright without its unused
+browser dashboard. Original dependency license and notice files are retained.
 
-================================================================================
-Filter-list data loaded at runtime (NOT bundled in this distribution)
-================================================================================
+Filter-list data fetched at runtime
+----------------------------------
 
-The Ghostery adblocker engine is built at runtime from the following filter
-lists, which are fetched over the network on first use and cached to a temporary
-file. They are NOT vendored into this distribution's artifacts.
+The crawler fetches the following lists on first use and caches a compiled
+blocking engine. These network-fetched lists and that cache are not included in
+the source archive, npm tarball or Python wheel.
 
-  EasyList, EasyPrivacy
-  Fanboy's Annoyance list, Fanboy's Cookiemonster list
-    License:     dual GPL-3.0-or-later AND CC-BY-SA-3.0
-    Used branch: CC-BY-SA-3.0
-    Attribution: The EasyList authors (https://easylist.to/)
+EasyList and EasyPrivacy
+  Source: https://easylist.to/
+  Terms: GPL-3.0-or-later OR CC-BY-SA-3.0-or-later
+  Selected option: CC-BY-SA-3.0
+  Attribution: The EasyList authors (https://easylist.to/)
+  License: https://creativecommons.org/licenses/by-sa/3.0/
+  Upstream terms: https://easylist.to/pages/licence.html
 
-Because these lists are retrieved at runtime rather than redistributed here, the
-shipped artifacts contain only this project's Apache-2.0 code plus the MPL-2.0
-Ghostery library. No GPL-3.0 / CC-BY-SA-3.0 list data is vendored.
+Fanboy's Annoyance List and Easylist Cookie List (fanboy-cookiemonster.txt)
+  Source and attribution: The EasyList authors (https://easylist.to/)
+  Terms stated in the downloaded list headers: CC-BY-3.0
+  License: https://creativecommons.org/licenses/by/3.0/
+  Lists: https://secure.fanboy.co.nz/fanboy-annoyance.txt
+         https://secure.fanboy.co.nz/fanboy-cookiemonster.txt
+
+The crawler converts these lists into Ghostery's cached blocking-engine format.
+The links above identify the original lists and their terms; those terms are
+separate from the licenses of the software packages.

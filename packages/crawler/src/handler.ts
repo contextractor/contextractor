@@ -28,6 +28,7 @@ interface HandlerOpts {
   scroll?: ScrollConfig;
   formats: OutputFormat[];
   maxResults?: number;
+  stopCrawler: () => void;
   selector?: string;
   maxCrawlDepth?: number;
   globs?: string[];
@@ -50,6 +51,29 @@ interface HandlerOpts {
   seenContentHashes: Set<string>;
 }
 
+function createResultWriter({ maxResults, sink, stopCrawler }: HandlerOpts) {
+  let saved = 0;
+  let pending = Promise.resolve();
+  const full = (): boolean => !!maxResults && saved >= maxResults;
+
+  async function write(result: ExtractionResult): Promise<void> {
+    if (!maxResults) return sink(result);
+
+    // Serialize only capped writes. A failed sink leaves its slot available to a retry.
+    const current = pending.then(async () => {
+      if (full()) return;
+      await sink(result);
+      saved += 1;
+      if (full()) stopCrawler();
+    });
+    // The caller receives the original rejection, but later writes can still proceed.
+    pending = current.catch(() => undefined);
+    return current;
+  }
+
+  return { full, write };
+}
+
 function checkAndRecordCanonical(
   html: string,
   url: string,
@@ -69,7 +93,7 @@ function checkAndRecordCanonical(
 
 export function createHandler(opts: HandlerOpts): RequestHandler<PlaywrightCrawlingContext> {
   const extractor = new ContentExtractor(opts.extractionConfig);
-  let resultCount = 0;
+  const results = createResultWriter(opts);
 
   return async (context: PlaywrightCrawlingContext): Promise<void> => {
     const { page, request, log } = context;
@@ -80,10 +104,7 @@ export function createHandler(opts: HandlerOpts): RequestHandler<PlaywrightCrawl
       typeof request.userData?.referrerUrl === 'string' ? request.userData.referrerUrl : null;
     log.info(`Processing ${url}`);
 
-    if (opts.maxResults && resultCount >= opts.maxResults) {
-      log.info(`Max results (${opts.maxResults}) reached, stopping.`);
-      return;
-    }
+    if (results.full()) return;
 
     // Accept any content-replacing consent wall (e.g. idnes.cz's server-side
     // redirect to its consent-or-pay page) before scrolling, waiting, or
@@ -146,7 +167,7 @@ export function createHandler(opts: HandlerOpts): RequestHandler<PlaywrightCrawl
       }
     }
 
-    await opts.sink({
+    await results.write({
       url,
       loadedUrl,
       html,
@@ -157,13 +178,7 @@ export function createHandler(opts: HandlerOpts): RequestHandler<PlaywrightCrawl
       crawlDepth,
       referrerUrl,
     });
-
-    resultCount += 1;
-
-    if (opts.maxResults && resultCount >= opts.maxResults) {
-      log.info(`Max results (${opts.maxResults}) reached, stopping crawler.`);
-      throw new Error('MAX_RESULTS_REACHED');
-    }
+    if (results.full()) return;
 
     if (opts.selector) {
       await enqueueLinks(context, opts);
@@ -202,7 +217,7 @@ async function enqueueLinks(context: PlaywrightCrawlingContext, opts: HandlerOpt
 
 export function createCheerioHandler(opts: HandlerOpts): RequestHandler<CheerioCrawlingContext> {
   const extractor = new ContentExtractor(opts.extractionConfig);
-  let resultCount = 0;
+  const results = createResultWriter(opts);
 
   return async (context: CheerioCrawlingContext): Promise<void> => {
     const { request, log } = context;
@@ -213,10 +228,7 @@ export function createCheerioHandler(opts: HandlerOpts): RequestHandler<CheerioC
       typeof request.userData?.referrerUrl === 'string' ? request.userData.referrerUrl : null;
     log.info(`Processing ${url}`);
 
-    if (opts.maxResults && resultCount >= opts.maxResults) {
-      log.info(`Max results (${opts.maxResults}) reached, stopping.`);
-      return;
-    }
+    if (results.full()) return;
 
     if (opts.stripConsent) stripConsentFromCheerio(context.$);
 
@@ -249,7 +261,7 @@ export function createCheerioHandler(opts: HandlerOpts): RequestHandler<CheerioC
       }
     }
 
-    await opts.sink({
+    await results.write({
       url,
       loadedUrl,
       html,
@@ -260,13 +272,7 @@ export function createCheerioHandler(opts: HandlerOpts): RequestHandler<CheerioC
       crawlDepth,
       referrerUrl,
     });
-
-    resultCount += 1;
-
-    if (opts.maxResults && resultCount >= opts.maxResults) {
-      log.info(`Max results (${opts.maxResults}) reached, stopping crawler.`);
-      throw new Error('MAX_RESULTS_REACHED');
-    }
+    if (results.full()) return;
 
     if (opts.selector) {
       await enqueueLinksCheerio(context, opts);
@@ -278,7 +284,7 @@ export function createAdaptiveHandler(
   opts: HandlerOpts,
 ): (ctx: LoadedContext<AdaptivePlaywrightCrawlerContext>) => Promise<void> {
   const extractor = new ContentExtractor(opts.extractionConfig);
-  let resultCount = 0;
+  const results = createResultWriter(opts);
 
   return async (context: LoadedContext<AdaptivePlaywrightCrawlerContext>): Promise<void> => {
     const { request, log } = context;
@@ -289,10 +295,7 @@ export function createAdaptiveHandler(
       typeof request.userData?.referrerUrl === 'string' ? request.userData.referrerUrl : null;
     log.info(`Processing ${url}`);
 
-    if (opts.maxResults && resultCount >= opts.maxResults) {
-      log.info(`Max results (${opts.maxResults}) reached, stopping.`);
-      return;
-    }
+    if (results.full()) return;
 
     let $ = await context.parseWithCheerio();
     // Recover a content-replacing consent wall (escalates an HTTP-only run to a
@@ -331,7 +334,7 @@ export function createAdaptiveHandler(
       }
     }
 
-    await opts.sink({
+    await results.write({
       url,
       loadedUrl,
       html,
@@ -342,13 +345,7 @@ export function createAdaptiveHandler(
       crawlDepth,
       referrerUrl,
     });
-
-    resultCount += 1;
-
-    if (opts.maxResults && resultCount >= opts.maxResults) {
-      log.info(`Max results (${opts.maxResults}) reached, stopping crawler.`);
-      throw new Error('MAX_RESULTS_REACHED');
-    }
+    if (results.full()) return;
 
     if (opts.selector) {
       await enqueueLinksAdaptive(context, opts);

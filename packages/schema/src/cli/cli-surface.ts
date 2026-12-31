@@ -252,7 +252,7 @@ const SINGLE_PAGE: CliSurfaceOption[] = [
     field: 'mode',
     kind: 'scalar',
     description:
-      'Extraction mode: precision (less noise), balanced (default), recall (more content), or keep (sanitize only, no extraction)',
+      'Readability character threshold: precision=1000, balanced=500, recall=100; keep sanitizes the whole body without article extraction',
     defaultLabel: '"balanced"',
     subcommands: ['extract', 'extract-one'],
   },
@@ -269,7 +269,7 @@ const SINGLE_PAGE: CliSurfaceOption[] = [
     flag: '--no-comments',
     field: 'includeComments',
     kind: 'negation',
-    description: 'Exclude comments from output',
+    description: 'Remove common reader-comment containers before extraction (heuristic)',
     subcommands: ['extract', 'extract-one'],
   },
   {
@@ -285,7 +285,7 @@ const SINGLE_PAGE: CliSurfaceOption[] = [
     flag: '--images',
     field: 'includeImages',
     kind: 'boolean-on',
-    description: 'Include image alt text and captions',
+    description: 'Retain images, alt text, and figure captions',
     subcommands: ['extract', 'extract-one'],
   },
   {
@@ -301,7 +301,7 @@ const SINGLE_PAGE: CliSurfaceOption[] = [
     flag: '--language',
     field: 'languageCode',
     kind: 'scalar',
-    description: 'Filter by language (e.g. en)',
+    description: 'Filter by declared HTML language (e.g. en), not statistical detection',
     subcommands: ['extract', 'extract-one'],
   },
   {

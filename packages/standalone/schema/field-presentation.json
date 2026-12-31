@@ -14,14 +14,21 @@
       "title": "Crawler type",
       "description": "Browser engine or HTTP client for crawling. playwright-adaptive automatically switches between browser and HTTP client per page. cheerio uses raw HTTP only (fastest, no JS).",
       "default": "playwright-adaptive",
-      "enumValues": ["playwright-adaptive", "playwright-firefox", "playwright-chromium", "cheerio"],
+      "enumValues": [
+        "playwright-adaptive",
+        "playwright-firefox",
+        "playwright-chromium",
+        "cheerio"
+      ],
       "enumTitles": [
         "Adaptive switching (Recommended)",
         "Headless browser (Firefox+Playwright)",
         "Headless browser (Chromium+Playwright)",
         "Raw HTTP client (Cheerio)"
       ],
-      "cliFlags": ["--crawler-type"],
+      "cliFlags": [
+        "--crawler-type"
+      ],
       "apifyKey": "crawlerType",
       "section": "Crawler settings"
     },
@@ -30,7 +37,9 @@
       "title": "Rendering type detection",
       "description": "(Adaptive only) Ratio (0–1) of pages on which the crawler runs a rendering-type detection probe. Higher values are more accurate but slower.",
       "default": 0.1,
-      "cliFlags": ["--rendering-type-detection"],
+      "cliFlags": [
+        "--rendering-type-detection"
+      ],
       "apifyKey": "renderingTypeDetectionRatio"
     },
     {
@@ -38,7 +47,9 @@
       "title": "Include URLs (globs)",
       "description": "Glob patterns matching URLs of pages that will be included in crawling. Setting this option allows you to customize the crawling scope. For example `https://{store,docs}.example.com/**` lets the crawler access all URLs starting with `https://store.example.com/` or `https://docs.example.com/`.",
       "default": [],
-      "cliFlags": ["--globs"],
+      "cliFlags": [
+        "--globs"
+      ],
       "apifyKey": "globs"
     },
     {
@@ -46,7 +57,9 @@
       "title": "Exclude URLs (globs)",
       "description": "Glob patterns matching URLs of pages that will be excluded from crawling. Note that this affects only links found on pages, but not Start URLs, which are always crawled.",
       "default": [],
-      "cliFlags": ["--exclude"],
+      "cliFlags": [
+        "--exclude"
+      ],
       "apifyKey": "exclude"
     },
     {
@@ -54,7 +67,9 @@
       "title": "Link Selector",
       "description": "CSS selector for links to enqueue. Leave empty to disable link enqueueing.",
       "default": "",
-      "cliFlags": ["--selector"],
+      "cliFlags": [
+        "--selector"
+      ],
       "apifyKey": "selector"
     },
     {
@@ -62,7 +77,9 @@
       "title": "Keep URL fragment",
       "description": "URL fragments (the parts of URL after a #) are not considered when the scraper determines whether a URL has already been visited. Turn this on to treat URLs with different fragments as different pages.",
       "default": false,
-      "cliFlags": ["--keep-url-fragment"],
+      "cliFlags": [
+        "--keep-url-fragment"
+      ],
       "apifyKey": "keepUrlFragment"
     },
     {
@@ -70,7 +87,9 @@
       "title": "Use sitemaps",
       "description": "If enabled, the crawler looks for sitemap.xml at the root of each start URL domain and enqueues matching URLs from it in addition to link-following.",
       "default": false,
-      "cliFlags": ["--use-sitemaps"],
+      "cliFlags": [
+        "--use-sitemaps"
+      ],
       "apifyKey": "useSitemaps"
     },
     {
@@ -78,13 +97,19 @@
       "title": "Deduplication",
       "description": "Deduplication level applied on top of Crawlee's built-in URL deduplication. standard (default): skip pages whose <link rel=\"canonical\"> was already extracted, across all handler types. aggressive: also skip pages whose extracted text content matches a previously extracted page. minimal: disable additional deduplication — only Crawlee's built-in URL dedup remains active.",
       "default": "standard",
-      "enumValues": ["minimal", "standard", "aggressive"],
+      "enumValues": [
+        "minimal",
+        "standard",
+        "aggressive"
+      ],
       "enumTitles": [
         "Minimal — Crawlee URL dedup only",
         "Standard — + canonical URL (default)",
         "Aggressive — + content hash"
       ],
-      "cliFlags": ["--deduplication"],
+      "cliFlags": [
+        "--deduplication"
+      ],
       "apifyKey": "deduplication"
     },
     {
@@ -92,21 +117,27 @@
       "title": "Respect robots.txt",
       "description": "If enabled, the crawler will consult the robots.txt file for each domain before crawling pages.",
       "default": false,
-      "cliFlags": ["--respect-robots-txt"],
+      "cliFlags": [
+        "--respect-robots-txt"
+      ],
       "apifyKey": "respectRobotsTxtFile"
     },
     {
       "field": "initialCookies",
       "title": "Initial cookies",
       "description": "Cookies that will be pre-set to all pages the scraper opens. This is useful for pages that require login. The value is expected to be a JSON array of objects with `name` and `value` properties. For example: \n\n```json\n[\n  {\n    \"name\": \"cookieName\",\n    \"value\": \"cookieValue\",\n    \"path\": \"/\",\n    \"domain\": \".example.com\"\n  }\n]\n```\n\nYou can use the [EditThisCookie](https://docs.apify.com/academy/tools/edit-this-cookie) browser extension to copy browser cookies in this format, and paste it here.\n\nNote that the value is secret and encrypted to protect your login cookies.",
-      "cliFlags": ["--cookies"],
+      "cliFlags": [
+        "--cookies"
+      ],
       "apifyKey": "initialCookies"
     },
     {
       "field": "customHttpHeaders",
       "title": "Custom HTTP headers",
       "description": "HTTP headers that will be added to all requests made by the crawler. This is useful for setting custom authentication headers or other headers required by the target website. The value is expected to be a JSON object with header names as keys and header values as values. For example: `{ \"Authorization\": \"Bearer token123\", \"X-Custom-Header\": \"value\" }`.",
-      "cliFlags": ["--headers"],
+      "cliFlags": [
+        "--headers"
+      ],
       "apifyKey": "customHttpHeaders"
     },
     {
@@ -114,7 +145,9 @@
       "title": "Max requests per crawl",
       "description": "Maximum number of requests the crawler will handle. Counts handled page outcomes (successes and final failures), including start URLs and pagination pages. The crawler automatically finishes after reaching this number. 0 means unlimited.",
       "default": 0,
-      "cliFlags": ["--max-requests-per-crawl"],
+      "cliFlags": [
+        "--max-requests-per-crawl"
+      ],
       "apifyKey": "maxRequestsPerCrawl"
     },
     {
@@ -122,7 +155,9 @@
       "title": "Max results",
       "description": "Maximum number of results that will be saved to dataset. The scraper will terminate after reaching this number. 0 means unlimited.",
       "default": 0,
-      "cliFlags": ["--max-results"],
+      "cliFlags": [
+        "--max-results"
+      ],
       "apifyKey": "maxResultsPerCrawl"
     },
     {
@@ -130,7 +165,9 @@
       "title": "Max crawling depth",
       "description": "Maximum link depth from Start URLs. Pages discovered further from start URLs than this limit will not be crawled. 0 means unlimited.",
       "default": 0,
-      "cliFlags": ["--max-crawl-depth"],
+      "cliFlags": [
+        "--max-crawl-depth"
+      ],
       "apifyKey": "maxCrawlDepth"
     },
     {
@@ -138,7 +175,9 @@
       "title": "Initial concurrency",
       "description": "Initial number of browser pages or HTTP clients running in parallel. Crawlee auto-scales up to maxConcurrency. 0 lets Crawlee pick the default.",
       "default": 0,
-      "cliFlags": ["--initial-concurrency"],
+      "cliFlags": [
+        "--initial-concurrency"
+      ],
       "apifyKey": "initialConcurrency"
     },
     {
@@ -146,7 +185,9 @@
       "title": "Max concurrency",
       "description": "Maximum number of browser pages running in parallel. Kept low by default because the browser crawler cannot abort in-flight pages, so concurrency is the only hard cap on peak memory — large pages can exhaust memory at higher values. Raise it for lightweight pages or the HTTP (cheerio) crawler. This setting also avoids overloading target websites and getting blocked.",
       "default": 3,
-      "cliFlags": ["--max-concurrency"],
+      "cliFlags": [
+        "--max-concurrency"
+      ],
       "apifyKey": "maxConcurrency"
     },
     {
@@ -154,31 +195,42 @@
       "title": "Max request retries",
       "description": "Maximum number of retries for failed requests on network, proxy, or server errors.",
       "default": 3,
-      "cliFlags": ["--max-retries"],
+      "cliFlags": [
+        "--max-retries"
+      ],
       "apifyKey": "maxRequestRetries"
     },
     {
       "field": "mode",
       "title": "Extraction mode",
-      "description": "Extraction mode. precision minimizes noise (may miss some content); recall maximizes content (may include noise); balanced is the default; keep skips main-content extraction entirely and just sanitizes the whole document, keeping boilerplate (no page type or confidence).",
+      "description": "Mozilla Readability character thresholds: precision=1000, balanced=500, recall=100. These are heuristic settings. keep skips article extraction and sanitizes the whole body. No classifier or confidence score is produced.",
       "default": "balanced",
-      "enumValues": ["precision", "balanced", "recall", "keep"],
+      "enumValues": [
+        "precision",
+        "balanced",
+        "recall",
+        "keep"
+      ],
       "enumTitles": [
         "Precision (less noise)",
         "Balanced (default)",
         "Recall (more content)",
         "Keep boilerplate (sanitize only)"
       ],
-      "cliFlags": ["--mode"],
+      "cliFlags": [
+        "--mode"
+      ],
       "apifyKey": "mode",
       "section": "Content extraction"
     },
     {
       "field": "includeComments",
       "title": "Include comments",
-      "description": "Include HTML comments in the extracted text.",
+      "description": "Retain reader-comment containers for Readability to consider. False removes common comment containers; detection is heuristic. HTML comments are always removed.",
       "default": true,
-      "cliFlags": ["--no-comments"],
+      "cliFlags": [
+        "--no-comments"
+      ],
       "apifyKey": "includeComments"
     },
     {
@@ -186,15 +238,20 @@
       "title": "Include tables",
       "description": "Include table content in the extracted text.",
       "default": true,
-      "cliFlags": ["--no-tables"],
+      "cliFlags": [
+        "--no-tables"
+      ],
       "apifyKey": "includeTables"
     },
     {
       "field": "includeImages",
       "title": "Include images",
-      "description": "Include image alt text and captions in the extracted text.",
+      "description": "Retain images and figure captions. Image URLs appear in HTML and Markdown; alt text appears in plain text.",
       "default": false,
-      "cliFlags": ["--images", "--no-images"],
+      "cliFlags": [
+        "--images",
+        "--no-images"
+      ],
       "apifyKey": "includeImages"
     },
     {
@@ -202,7 +259,9 @@
       "title": "Include links",
       "description": "Include hyperlinks in the extracted text.",
       "default": true,
-      "cliFlags": ["--no-links"],
+      "cliFlags": [
+        "--no-links"
+      ],
       "apifyKey": "includeLinks"
     },
     {
@@ -210,14 +269,18 @@
       "title": "Language",
       "description": "Filter extracted content by language code (e.g. \"en\"). Leave empty to accept any language.",
       "default": "",
-      "cliFlags": ["--language"],
+      "cliFlags": [
+        "--language"
+      ],
       "apifyKey": "languageCode"
     },
     {
       "field": "save",
       "title": "Save",
       "description": "What to save and where, as `format-destination` tokens. Format is one of `txt`, `markdown`, `json`, `html`, `original` (raw page HTML before extraction); destination is `dataset` (inline in the dataset record) or `kvs` (a blob in the key-value store). List a format twice to save it to both, e.g. `markdown-dataset markdown-kvs`. Saving `original` or `html` (large content) to the dataset is not recommended — it risks out-of-memory on large pages; prefer `kvs`.",
-      "default": ["markdown-kvs"],
+      "default": [
+        "markdown-kvs"
+      ],
       "enumValues": [
         "txt-dataset",
         "txt-kvs",
@@ -242,7 +305,9 @@
         "Original HTML → Dataset (large; OOM risk)",
         "Original HTML → Key-value store"
       ],
-      "cliFlags": ["--save"],
+      "cliFlags": [
+        "--save"
+      ],
       "apifyKey": "save",
       "section": "Output settings"
     },
@@ -272,7 +337,9 @@
       "title": "Store skipped URLs",
       "description": "If enabled, pushes a dataset record for each URL skipped during crawling (excluded by globs, robots.txt, depth limit, or concurrency cap). Can produce high record volume — enable for auditing only.",
       "default": false,
-      "cliFlags": ["--store-skipped-urls"],
+      "cliFlags": [
+        "--store-skipped-urls"
+      ],
       "apifyKey": "storeSkippedUrls"
     },
     {
@@ -288,16 +355,28 @@
       "title": "Proxy rotation",
       "description": "Proxy rotation strategy. recommended automatically picks the best proxies. per-request uses a new proxy for each request. until-failure uses one proxy until it fails.",
       "default": "recommended",
-      "enumValues": ["recommended", "per-request", "until-failure"],
-      "enumTitles": ["Recommended", "Rotate per request", "Use until failure"],
-      "cliFlags": ["--proxy-rotation"],
+      "enumValues": [
+        "recommended",
+        "per-request",
+        "until-failure"
+      ],
+      "enumTitles": [
+        "Recommended",
+        "Rotate per request",
+        "Use until failure"
+      ],
+      "cliFlags": [
+        "--proxy-rotation"
+      ],
       "apifyKey": "proxyRotation"
     },
     {
       "field": "sessionPoolName",
       "title": "Session pool name",
       "description": "Name for a persistent, shared session pool. Sessions (IP + cookies) are saved under this key and reused across Actor runs. Useful when proxies are frequently blocked — previously working sessions are preferred over random ones.",
-      "cliFlags": ["--session-pool-name"],
+      "cliFlags": [
+        "--session-pool-name"
+      ],
       "apifyKey": "sessionPoolName"
     },
     {
@@ -305,7 +384,9 @@
       "title": "Max session rotations",
       "description": "Maximum number of session (IP + browser fingerprint) rotations per request on block detection. Independent of maxRequestRetries. Set to 0 to disable session rotation.",
       "default": 10,
-      "cliFlags": ["--max-session-rotations"],
+      "cliFlags": [
+        "--max-session-rotations"
+      ],
       "apifyKey": "maxSessionRotations"
     },
     {
@@ -313,7 +394,9 @@
       "title": "Navigation timeout",
       "description": "Maximum time to wait for page navigation in seconds",
       "default": 60,
-      "cliFlags": ["--navigation-timeout"],
+      "cliFlags": [
+        "--navigation-timeout"
+      ],
       "apifyKey": "navigationTimeoutSecs",
       "section": "Performance and limits"
     },
@@ -322,7 +405,10 @@
       "title": "Block media",
       "description": "Block loading of images, stylesheets, fonts (.woff), PDFs, and ZIPs. On by default: it cuts browser memory and bandwidth substantially, which helps avoid out-of-memory on large pages. Disable it (set to false) if a page needs media to render its content (e.g. image- or CSS-driven lazy loading). Has no effect when using the raw HTTP crawler type or non-Chromium browsers (Chromium only).",
       "default": true,
-      "cliFlags": ["--block-media", "--no-block-media"],
+      "cliFlags": [
+        "--block-media",
+        "--no-block-media"
+      ],
       "apifyKey": "blockMedia"
     },
     {
@@ -330,7 +416,9 @@
       "title": "Wait for selector",
       "description": "Wait for this CSS selector to appear before extracting content. The request fails and is retried if the selector does not appear within the timeout. Leave empty to disable.",
       "default": "",
-      "cliFlags": ["--wait-for-selector"],
+      "cliFlags": [
+        "--wait-for-selector"
+      ],
       "apifyKey": "waitForSelector"
     },
     {
@@ -338,7 +426,9 @@
       "title": "Soft wait for selector",
       "description": "Wait for this CSS selector to appear before extracting content. Unlike waitForSelector, the request continues even if the selector does not appear within the timeout. Leave empty to disable.",
       "default": "",
-      "cliFlags": ["--soft-wait-for-selector"],
+      "cliFlags": [
+        "--soft-wait-for-selector"
+      ],
       "apifyKey": "softWaitForSelector"
     },
     {
@@ -346,7 +436,9 @@
       "title": "Wait for dynamic content",
       "description": "Maximum seconds to wait for dynamic page content to load after navigation. The crawler continues when the network goes idle or this timeout elapses, whichever comes first. 0 disables this wait. Also used as the timeout for waitForSelector and softWaitForSelector.",
       "default": 0,
-      "cliFlags": ["--wait-for-dynamic-content"],
+      "cliFlags": [
+        "--wait-for-dynamic-content"
+      ],
       "apifyKey": "waitForDynamicContentSecs"
     },
     {
@@ -354,9 +446,21 @@
       "title": "Navigation wait until",
       "description": "When to consider navigation finished. networkidle waits for 500ms of network silence (best for JS-heavy SPAs, slower); load waits for the load event (default, good for most articles); domcontentloaded is fastest but may fire before client-side rendering completes; commit fires when network response is received and the document has started loading.",
       "default": "load",
-      "enumValues": ["load", "domcontentloaded", "networkidle", "commit"],
-      "enumTitles": ["Load event", "DOM content loaded", "Network idle", "Commit"],
-      "cliFlags": ["--wait-until"],
+      "enumValues": [
+        "load",
+        "domcontentloaded",
+        "networkidle",
+        "commit"
+      ],
+      "enumTitles": [
+        "Load event",
+        "DOM content loaded",
+        "Network idle",
+        "Commit"
+      ],
+      "cliFlags": [
+        "--wait-until"
+      ],
       "apifyKey": "waitUntil"
     },
     {
@@ -364,7 +468,10 @@
       "title": "Headless mode",
       "description": "Run browser in headless mode",
       "default": true,
-      "cliFlags": ["--headless", "--no-headless"],
+      "cliFlags": [
+        "--headless",
+        "--no-headless"
+      ],
       "apifyKey": "headless"
     },
     {
@@ -372,7 +479,9 @@
       "title": "Ignore CORS and CSP",
       "description": "Ignore Content Security Policy and Cross-Origin Resource Sharing restrictions. Enables free XHR/Fetch requests from pages.",
       "default": false,
-      "cliFlags": ["--ignore-cors-and-csp"],
+      "cliFlags": [
+        "--ignore-cors-and-csp"
+      ],
       "apifyKey": "ignoreCorsAndCsp"
     },
     {
@@ -380,7 +489,10 @@
       "title": "Close cookie modals",
       "description": "Automatically handle cookie consent: Ghostery-based ad/tracker blocking, accepting consent walls that replace the page (e.g. consent-or-pay) via the site’s own consent manager and re-fetching the article, and removing residual consent/CMP containers before extraction.",
       "default": true,
-      "cliFlags": ["--close-cookie-modals", "--no-close-cookie-modals"],
+      "cliFlags": [
+        "--close-cookie-modals",
+        "--no-close-cookie-modals"
+      ],
       "apifyKey": "closeCookieModals"
     },
     {
@@ -388,7 +500,9 @@
       "title": "Max scroll height",
       "description": "Maximum pixels (px) to scroll down the page until all content is loaded. Setting to 0 disables scrolling.",
       "default": 5000,
-      "cliFlags": ["--max-scroll-height"],
+      "cliFlags": [
+        "--max-scroll-height"
+      ],
       "apifyKey": "maxScrollHeight"
     },
     {
@@ -396,7 +510,9 @@
       "title": "User-Agent",
       "description": "Custom User-Agent string for the browser. Leave empty to use the default browser User-Agent.",
       "default": "",
-      "cliFlags": ["--user-agent"],
+      "cliFlags": [
+        "--user-agent"
+      ],
       "apifyKey": "userAgent"
     },
     {
@@ -404,7 +520,9 @@
       "title": "Ignore HTTPS errors",
       "description": "Ignore HTTPS certificate errors. Use at your own risk.",
       "default": false,
-      "cliFlags": ["--ignore-https-errors"],
+      "cliFlags": [
+        "--ignore-https-errors"
+      ],
       "apifyKey": "ignoreHttpsErrors"
     }
   ]

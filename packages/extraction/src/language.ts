@@ -1,17 +1,6 @@
 import { type DomDocument, elementsOf, parseDocument } from '@contextractor/conversion';
 
-/**
- * Declared-language handling, reimplemented in TypeScript.
- *
- * `trafilaturacore` has no `language` metadata field and no target-language
- * knob, but Contextractor's public `languageCode` input and its dataset's
- * `metadata.languageCode` both predate the engine swap and must keep working.
- *
- * The engine this replaced (rs-trafilatura) never ran statistical language
- * detection either: `target_language` compared **declared** `lang` markup only,
- * and `metadata.language` read declared markup only. So this module does the
- * same — no `franc`, no `tinyld`, no guessing from the prose.
- */
+/** Declared-language filtering, independent of the article extraction engine. */
 
 /**
  * Normalize a language tag to its primary subtag, lowercased:
@@ -48,8 +37,7 @@ function attribute(source: AttributeSource | null, name: string): string {
  *
  * Scans `<meta>` in document order, taking the first whose name is one of
  * `og:locale | language | dc.language | content-language`, then falls back to
- * `<html lang>`. That is the order rs-trafilatura's metadata extractor used, and
- * therefore the value `metadata.languageCode` has always carried.
+ * `<html lang>`, preserving the legacy metadata precedence.
  */
 export function declaredLanguage(document: DomDocument): string | null {
   for (const meta of elementsOf(document.querySelectorAll('meta'))) {
@@ -65,7 +53,7 @@ export function declaredLanguage(document: DomDocument): string | null {
  * The language the content *filter* compares against, or `null`.
  *
  * Deliberately a different precedence from {@link declaredLanguage}:
- * rs-trafilatura's `extract_document_language` checked `<html lang>` first, then
+ * the filter checks `<html lang>` first, then
  * `<meta http-equiv="content-language">`, then `<meta name="language">`.
  */
 function filterLanguage(document: DomDocument): string | null {
@@ -97,8 +85,6 @@ export interface LanguageFilterResult {
 
 /**
  * Read the declared language and apply the target-language filter to raw page HTML.
- *
- * Faithful to rs-trafilatura, which filtered during content-node selection:
  *
  * - No `targetLanguage` → nothing is filtered.
  * - The document declares a language that differs from the target → the whole
@@ -136,6 +122,6 @@ export function applyLanguageFilter(
   if (removed === 0) return { rejected: false, html, language };
 
   // Re-serialize only when something was actually dropped, so the common path
-  // hands `clean()` the original bytes.
+  // hands the extractor the original bytes.
   return { rejected: false, html: document.documentElement?.outerHTML ?? html, language };
 }

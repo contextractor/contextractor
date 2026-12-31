@@ -26,9 +26,9 @@ export interface ExtractionDocument<M> {
   /** Markdown rendered from the cleaned HTML. */
   markdown: string;
   metadata: M;
-  /** The page type the engine's classifier routed extraction through. */
+  /** Legacy classifier field; always null with Readability. */
   pageType: string | null;
-  /** Classifier confidence in `pageType` (0–1). */
+  /** Legacy classifier field; always null with Readability. */
   confidence: number | null;
   /** Typed diagnostics from the cleaning pipeline. */
   messages: Message[];

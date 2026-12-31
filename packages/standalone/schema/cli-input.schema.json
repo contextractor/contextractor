@@ -14,7 +14,9 @@
             "type": "string"
           }
         },
-        "required": ["url"],
+        "required": [
+          "url"
+        ],
         "additionalProperties": {}
       },
       "description": "URLs to extract content from",
@@ -25,7 +27,12 @@
       "description": "Browser engine or HTTP client for crawling. playwright-adaptive automatically switches between browser and HTTP client per page. cheerio uses raw HTTP only (fastest, no JS).",
       "title": "Crawler type",
       "type": "string",
-      "enum": ["playwright-adaptive", "playwright-firefox", "playwright-chromium", "cheerio"]
+      "enum": [
+        "playwright-adaptive",
+        "playwright-firefox",
+        "playwright-chromium",
+        "cheerio"
+      ]
     },
     "renderingTypeDetectionRatio": {
       "default": 0.1,
@@ -47,7 +54,9 @@
             "type": "string"
           }
         },
-        "required": ["glob"],
+        "required": [
+          "glob"
+        ],
         "additionalProperties": {}
       }
     },
@@ -63,7 +72,9 @@
             "type": "string"
           }
         },
-        "required": ["glob"],
+        "required": [
+          "glob"
+        ],
         "additionalProperties": {}
       }
     },
@@ -90,7 +101,11 @@
       "description": "Deduplication level applied on top of Crawlee's built-in URL deduplication. standard (default): skip pages whose <link rel=\"canonical\"> was already extracted, across all handler types. aggressive: also skip pages whose extracted text content matches a previously extracted page. minimal: disable additional deduplication — only Crawlee's built-in URL dedup remains active.",
       "title": "Deduplication",
       "type": "string",
-      "enum": ["minimal", "standard", "aggressive"]
+      "enum": [
+        "minimal",
+        "standard",
+        "aggressive"
+      ]
     },
     "respectRobotsTxtFile": {
       "default": false,
@@ -165,14 +180,19 @@
     },
     "mode": {
       "default": "balanced",
-      "description": "Extraction mode. precision minimizes noise (may miss some content); recall maximizes content (may include noise); balanced is the default; keep skips main-content extraction entirely and just sanitizes the whole document, keeping boilerplate (no page type or confidence).",
+      "description": "Mozilla Readability character thresholds: precision=1000, balanced=500, recall=100. These are heuristic settings. keep skips article extraction and sanitizes the whole body. No classifier or confidence score is produced.",
       "title": "Extraction mode",
       "type": "string",
-      "enum": ["precision", "balanced", "recall", "keep"]
+      "enum": [
+        "precision",
+        "balanced",
+        "recall",
+        "keep"
+      ]
     },
     "includeComments": {
       "default": true,
-      "description": "Include HTML comments in the extracted text.",
+      "description": "Retain reader-comment containers for Readability to consider. False removes common comment containers; detection is heuristic. HTML comments are always removed.",
       "title": "Include comments",
       "type": "boolean"
     },
@@ -184,7 +204,7 @@
     },
     "includeImages": {
       "default": false,
-      "description": "Include image alt text and captions in the extracted text.",
+      "description": "Retain images and figure captions. Image URLs appear in HTML and Markdown; alt text appears in plain text.",
       "title": "Include images",
       "type": "boolean"
     },
@@ -201,7 +221,9 @@
       "type": "string"
     },
     "save": {
-      "default": ["markdown-kvs"],
+      "default": [
+        "markdown-kvs"
+      ],
       "description": "What to save and where, as `format-destination` tokens. Format is one of `txt`, `markdown`, `json`, `html`, `original` (raw page HTML before extraction); destination is `dataset` (inline in the dataset record) or `kvs` (a blob in the key-value store). List a format twice to save it to both, e.g. `markdown-dataset markdown-kvs`. Saving `original` or `html` (large content) to the dataset is not recommended — it risks out-of-memory on large pages; prefer `kvs`.",
       "title": "Save",
       "minItems": 1,
@@ -242,7 +264,11 @@
       "description": "Proxy rotation strategy. recommended automatically picks the best proxies. per-request uses a new proxy for each request. until-failure uses one proxy until it fails.",
       "title": "Proxy rotation",
       "type": "string",
-      "enum": ["recommended", "per-request", "until-failure"]
+      "enum": [
+        "recommended",
+        "per-request",
+        "until-failure"
+      ]
     },
     "sessionPoolName": {
       "description": "Name for a persistent, shared session pool. Sessions (IP + cookies) are saved under this key and reused across Actor runs. Useful when proxies are frequently blocked — previously working sessions are preferred over random ones.",
@@ -299,7 +325,12 @@
       "description": "When to consider navigation finished. networkidle waits for 500ms of network silence (best for JS-heavy SPAs, slower); load waits for the load event (default, good for most articles); domcontentloaded is fastest but may fire before client-side rendering completes; commit fires when network response is received and the document has started loading.",
       "title": "Navigation wait until",
       "type": "string",
-      "enum": ["load", "domcontentloaded", "networkidle", "commit"]
+      "enum": [
+        "load",
+        "domcontentloaded",
+        "networkidle",
+        "commit"
+      ]
     },
     "headless": {
       "default": true,

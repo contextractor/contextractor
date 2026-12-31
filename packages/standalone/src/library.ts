@@ -64,7 +64,7 @@ export type ContextractorOptions = Partial<
  */
 export type LibraryRecord = Omit<ExtractionResult, 'html'> & { html?: string };
 
-/** A subset of Crawlee's `FinalStatistics`, returned from {@link run}. */
+/** A subset of Crawlee's `FinalStatistics`, returned from run(urls). */
 export interface RunStatistics {
   requestsFinished: number;
   requestsFailed: number;
@@ -108,7 +108,7 @@ export class ResultDataset {
     return [...this.items];
   }
 
-  /** Alias of {@link getData}, mirroring Crawlee's `dataset.export()`. */
+  /** Alias of getData(), mirroring Crawlee's `dataset.export()`. */
   export(): LibraryRecord[] {
     return this.getData();
   }
@@ -205,7 +205,7 @@ function resolveLogLevel(level: ContextractorOptions['logLevel']): LogLevel {
 
 /**
  * In-memory result collector. Wraps `memorySink` and strips `html` (unless
- * `includeHtml`) at the TypeScript boundary — never in the native layer. The
+ * `includeHtml`) at the TypeScript boundary. The
  * `rawHtmlHash` / `rawHtmlLength` siblings are retained either way.
  */
 function memoryAdapter(includeHtml: boolean): {

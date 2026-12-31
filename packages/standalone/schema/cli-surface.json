@@ -8,7 +8,9 @@
       "field": null,
       "kind": "scalar",
       "description": "Read start URLs (one per line) from a file",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "headless",
@@ -17,7 +19,10 @@
       "kind": "boolean-on",
       "description": "Run browser in headless mode",
       "defaultLabel": "true",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "no-headless",
@@ -25,7 +30,10 @@
       "field": "headless",
       "kind": "negation",
       "description": "Run browser with UI",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "proxy",
@@ -34,7 +42,10 @@
       "kind": "repeatable",
       "description": "Proxy URL (repeatable)",
       "defaultLabel": "[]",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "proxy-rotation",
@@ -42,7 +53,10 @@
       "field": "proxyRotation",
       "kind": "scalar",
       "description": "Proxy rotation: recommended, per-request, until-failure",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "max-session-rotations",
@@ -51,7 +65,10 @@
       "kind": "scalar",
       "description": "Max session rotations per request on block detection",
       "defaultLabel": "10",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "crawler-type",
@@ -59,7 +76,10 @@
       "field": "crawlerType",
       "kind": "scalar",
       "description": "Crawler engine: adaptive, firefox, chromium, cheerio",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "rendering-type-detection",
@@ -67,7 +87,10 @@
       "field": "renderingTypeDetectionRatio",
       "kind": "scalar",
       "description": "Rendering type detection ratio 0–1 (adaptive only)",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "wait-until",
@@ -75,7 +98,10 @@
       "field": "waitUntil",
       "kind": "scalar",
       "description": "Page load event: load, domcontentloaded, networkidle, commit",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "navigation-timeout",
@@ -84,7 +110,10 @@
       "kind": "scalar",
       "description": "Navigation timeout in seconds",
       "defaultLabel": "60",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "block-media",
@@ -92,7 +121,10 @@
       "field": "blockMedia",
       "kind": "boolean-on",
       "description": "Block images, stylesheets, fonts, PDFs, and ZIPs (default)",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "no-block-media",
@@ -100,7 +132,10 @@
       "field": "blockMedia",
       "kind": "negation",
       "description": "Do not block media requests",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "ignore-cors-and-csp",
@@ -108,7 +143,10 @@
       "field": "ignoreCorsAndCsp",
       "kind": "switch",
       "description": "Disable CORS/CSP restrictions",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "close-cookie-modals",
@@ -117,7 +155,10 @@
       "kind": "boolean-on",
       "description": "Auto-dismiss cookie banners",
       "defaultLabel": "true",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "no-close-cookie-modals",
@@ -125,7 +166,10 @@
       "field": "closeCookieModals",
       "kind": "negation",
       "description": "Do not auto-dismiss cookie banners",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "max-scroll-height",
@@ -133,7 +177,10 @@
       "field": "maxScrollHeight",
       "kind": "scalar",
       "description": "Max scroll height in pixels",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "ignore-https-errors",
@@ -141,7 +188,10 @@
       "field": "ignoreHttpsErrors",
       "kind": "switch",
       "description": "Skip HTTPS certificate verification",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "user-agent",
@@ -149,7 +199,10 @@
       "field": "userAgent",
       "kind": "scalar",
       "description": "Custom User-Agent string",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "respect-robots-txt",
@@ -157,7 +210,10 @@
       "field": "respectRobotsTxtFile",
       "kind": "switch",
       "description": "Honor robots.txt",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "cookies",
@@ -165,7 +221,10 @@
       "field": "initialCookies",
       "kind": "json",
       "description": "JSON array of cookie objects",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "headers",
@@ -173,7 +232,10 @@
       "field": "customHttpHeaders",
       "kind": "json",
       "description": "JSON object of custom HTTP headers",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "max-retries",
@@ -182,16 +244,22 @@
       "kind": "scalar",
       "description": "Max request retries",
       "defaultLabel": "3",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "mode",
       "flag": "--mode",
       "field": "mode",
       "kind": "scalar",
-      "description": "Extraction mode: precision (less noise), balanced (default), recall (more content), or keep (sanitize only, no extraction)",
+      "description": "Readability character threshold: precision=1000, balanced=500, recall=100; keep sanitizes the whole body without article extraction",
       "defaultLabel": "\"balanced\"",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "no-links",
@@ -199,15 +267,21 @@
       "field": "includeLinks",
       "kind": "negation",
       "description": "Exclude links from output",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "no-comments",
       "flag": "--no-comments",
       "field": "includeComments",
       "kind": "negation",
-      "description": "Exclude comments from output",
-      "subcommands": ["extract", "extract-one"]
+      "description": "Remove common reader-comment containers before extraction (heuristic)",
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "no-tables",
@@ -215,15 +289,21 @@
       "field": "includeTables",
       "kind": "negation",
       "description": "Exclude tables from output",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "images",
       "flag": "--images",
       "field": "includeImages",
       "kind": "boolean-on",
-      "description": "Include image alt text and captions",
-      "subcommands": ["extract", "extract-one"]
+      "description": "Retain images, alt text, and figure captions",
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "no-images",
@@ -231,15 +311,21 @@
       "field": "includeImages",
       "kind": "negation",
       "description": "Exclude image alt text and captions (default)",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "language",
       "flag": "--language",
       "field": "languageCode",
       "kind": "scalar",
-      "description": "Filter by language (e.g. en)",
-      "subcommands": ["extract", "extract-one"]
+      "description": "Filter by declared HTML language (e.g. en), not statistical detection",
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "verbose",
@@ -248,7 +334,10 @@
       "field": null,
       "kind": "switch",
       "description": "Enable verbose logging",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "wait-for-dynamic-content",
@@ -256,7 +345,10 @@
       "field": "waitForDynamicContentSecs",
       "kind": "scalar",
       "description": "Maximum seconds to wait for dynamic content after navigation; the crawler continues as soon as the network is idle or this timeout elapses, whichever comes first (0 = disabled)",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "wait-for-selector",
@@ -264,7 +356,10 @@
       "field": "waitForSelector",
       "kind": "scalar",
       "description": "CSS selector to wait for before extracting (fails on timeout)",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "soft-wait-for-selector",
@@ -272,7 +367,10 @@
       "field": "softWaitForSelector",
       "kind": "scalar",
       "description": "CSS selector to wait for before extracting (continues on timeout)",
-      "subcommands": ["extract", "extract-one"]
+      "subcommands": [
+        "extract",
+        "extract-one"
+      ]
     },
     {
       "id": "config-file",
@@ -281,7 +379,9 @@
       "field": null,
       "kind": "scalar",
       "description": "Path to JSON config file",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "purge",
@@ -289,7 +389,9 @@
       "field": null,
       "kind": "switch",
       "description": "Purge the storage at --storage before extracting (datasets, KVS, request queues)",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "max-requests-per-crawl",
@@ -298,7 +400,9 @@
       "kind": "scalar",
       "description": "Max requests to handle (0 = unlimited)",
       "defaultLabel": "unlimited",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "max-crawl-depth",
@@ -307,7 +411,9 @@
       "kind": "scalar",
       "description": "Max link depth from start URLs (0 = unlimited)",
       "defaultLabel": "unlimited",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "globs",
@@ -316,7 +422,9 @@
       "kind": "repeatable",
       "description": "Glob pattern to include (repeatable)",
       "defaultLabel": "[]",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "exclude",
@@ -325,7 +433,9 @@
       "kind": "repeatable",
       "description": "Glob pattern to exclude (repeatable)",
       "defaultLabel": "[]",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "selector",
@@ -333,7 +443,9 @@
       "field": "selector",
       "kind": "scalar",
       "description": "CSS selector for links to follow",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "keep-url-fragment",
@@ -341,7 +453,9 @@
       "field": "keepUrlFragment",
       "kind": "switch",
       "description": "Preserve URL fragments",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "use-sitemaps",
@@ -349,7 +463,9 @@
       "field": "useSitemaps",
       "kind": "switch",
       "description": "Discover and enqueue URLs from sitemap.xml at each start URL domain root",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "initial-concurrency",
@@ -357,7 +473,9 @@
       "field": "initialConcurrency",
       "kind": "scalar",
       "description": "Initial parallel requests (0 = Crawlee default)",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "max-concurrency",
@@ -366,7 +484,9 @@
       "kind": "scalar",
       "description": "Max parallel requests",
       "defaultLabel": "3",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "max-results",
@@ -375,7 +495,9 @@
       "kind": "scalar",
       "description": "Max results per crawl (0 = unlimited)",
       "defaultLabel": "unlimited",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "save",
@@ -384,7 +506,9 @@
       "kind": "repeatable",
       "description": "Format-destination token, e.g. markdown-kvs, original-dataset (repeatable). Format: txt|markdown|json|html|original; destination: dataset|kvs. List a format twice to save to both. Saving original/html to the dataset risks OOM on large pages.",
       "defaultLabel": "[\"markdown-kvs\"]",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "deduplication",
@@ -392,7 +516,9 @@
       "field": "deduplication",
       "kind": "scalar",
       "description": "Deduplication level: minimal, standard (default), or aggressive",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "session-pool-name",
@@ -400,7 +526,9 @@
       "field": "sessionPoolName",
       "kind": "scalar",
       "description": "Named session pool for cross-run session sharing",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "storage",
@@ -408,7 +536,11 @@
       "field": null,
       "kind": "scalar",
       "description": "Storage directory holding the datasets/key_value_stores/request_queues (default: ./storage or the XDG data dir)",
-      "subcommands": ["extract", "export", "purge"]
+      "subcommands": [
+        "extract",
+        "export",
+        "purge"
+      ]
     },
     {
       "id": "store-skipped-urls",
@@ -416,7 +548,9 @@
       "field": "storeSkippedUrls",
       "kind": "switch",
       "description": "Push skipped URL records to the dataset after crawl",
-      "subcommands": ["extract"]
+      "subcommands": [
+        "extract"
+      ]
     },
     {
       "id": "save-one",
@@ -424,7 +558,9 @@
       "field": null,
       "kind": "repeatable",
       "description": "Format-destination token, e.g. markdown-stdout, html-file (repeatable). Format: txt|markdown|json|html|original; destination: file|stdout. At most one format may target stdout.",
-      "subcommands": ["extract-one"]
+      "subcommands": [
+        "extract-one"
+      ]
     },
     {
       "id": "output",
@@ -433,7 +569,9 @@
       "field": null,
       "kind": "scalar",
       "description": "File path for -file tokens: a literal path for one format, a base prefix for several, or a directory (trailing slash or an existing dir) for URL-slug names",
-      "subcommands": ["extract-one"]
+      "subcommands": [
+        "extract-one"
+      ]
     },
     {
       "id": "output-dir",
@@ -441,7 +579,9 @@
       "field": null,
       "kind": "scalar",
       "description": "Output directory (default: ./contextractor-output)",
-      "subcommands": ["export"]
+      "subcommands": [
+        "export"
+      ]
     }
   ]
 }

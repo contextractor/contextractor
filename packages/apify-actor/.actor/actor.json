@@ -1,16 +1,15 @@
 {
   "actorSpecification": 1,
-  "name": "contextractor-test",
+  "name": "contextractor",
   "title": "Contextractor",
-  "description": "Crawl any website and extract clean main-content text as Markdown, plain text, JSON, cleaned HTML, or raw original HTML — ready for LLMs, RAG pipelines, and vector databases. Built on the Trafilatura Core engine and an adaptive Crawlee + Playwright crawler.",
-  "version": "0.4",
+  "description": "Crawl pages with Crawlee and Playwright, extract article HTML with Mozilla Readability, sanitize it with DOMPurify, and convert it to Markdown with Turndown. Save text, Markdown, JSON, HTML, or raw original HTML.",
+  "version": "0.5",
   "buildTag": "latest",
   "minMemoryMbytes": 2048,
   "defaultMemoryMbytes": 4096,
   "maxMemoryMbytes": 8192,
   "meta": {
-    "templateId": "node-playwright",
-    "generatedBy": "claude-code"
+    "templateId": "node-playwright"
   },
   "dockerfile": "./Dockerfile",
   "dockerContextDir": "../../..",

@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.txt"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

@@ -1,10 +1,7 @@
 name: release-npm
 
 # Publishes the `contextractor` npm package via npm Trusted Publishing (OIDC).
-# MUST run only AFTER the napi-refresh PR opened by build-napi.yml for the tag
-# is merged, so the tsup bundle stages current `.node` prebuilds under
-# dist/native/. Hence workflow_dispatch (not a `v*` tag trigger). The
-# /publish:npmjs command encodes this gate.
+# Readability and Turndown are JavaScript runtime dependencies.
 #
 # The workflow filename (release-npm.yml) and the `npm` environment are bound
 # to the trusted-publisher config on npmjs.com — renaming either silently
@@ -14,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Git ref to build from (vX.Y.Z, or the FULL 40-char merged refresh commit SHA)"
+        description: "Git ref to build from (vX.Y.Z or an approved source commit SHA)"
         required: true
         type: string
 
@@ -30,15 +27,28 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
-          # Tags are needed for the version-consistency check below.
-          fetch-depth: 0
 
+      - name: Verify release identity
+        run: |
+          set -euo pipefail
+          VERSION=$(jq -er .version package.json)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REPOSITORY" = contextractor/contextractor
+          test "$GITHUB_REF" = "refs/tags/v$VERSION"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for file in packages/*/package.json; do
+            test "$(jq -er .version "$file")" = "$VERSION"
+          done
+          grep -Fx "version = \"$VERSION\"" packages/standalone-python/pyproject.toml
+          test "$(jq -er .version packages/apify-actor/.actor/actor.json)" = "${VERSION%.*}"
+          status=$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/contextractor/$VERSION")
+          test "$status" = 404
       - uses: pnpm/action-setup@v5
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
-          package-manager-cache: false # no committed pnpm-lock.yaml (gitignored)
+          node-version: 24
+          package-manager-cache: false
           # Writes the runner .npmrc; npm >= 11.5.1 then detects the OIDC
           # environment and exchanges a short-lived token at publish time.
           registry-url: "https://registry.npmjs.org"
@@ -49,33 +59,11 @@ jobs:
 
       - name: Build the CLI bundle
         run: |
-          # pnpm-lock.yaml is not committed in this repo, so resolve fresh (no
-          # --frozen-lockfile, matching the other workflows' install strategy).
-          pnpm install
-          # Build contextractor + its workspace deps in dependency order
-          # (turbo). Filtering to the CLI's dependency closure excludes
-          # @contextractor/apify — its build runs gen-input-schema +
-          # docs:update, which are irrelevant to the npm tarball.
+          pnpm install --frozen-lockfile
+          # Build the CLI and its private workspace dependencies.
           pnpm exec turbo run build --filter=contextractor
 
-      - name: Version consistency check
-        working-directory: packages/standalone
-        run: |
-          set -euo pipefail
-          VERSION=$(node -p "require('./package.json').version")
-          echo "package.json version: ${VERSION}"
-          # The dispatched ref must contain the Release commit for this version
-          # — guards against dispatching a stale ref after a newer release.
-          git merge-base --is-ancestor "refs/tags/v${VERSION}" HEAD
-          # npm versions are permanently reserved — fail early and loudly.
-          if npm view "contextractor@${VERSION}" version >/dev/null 2>&1; then
-            echo "contextractor@${VERSION} already exists on npm" >&2
-            exit 1
-          fi
-
-      # Safety gate (mirrors release-pypi.yml's wheel verify): the packed
-      # tarball must carry dist/cli.js plus one .node per committed prebuild
-      # platform, or consumers get a CLI without its native module.
+      # Verify the JavaScript package before publication.
       - name: Pack and verify the tarball
         working-directory: packages/standalone
         run: |
@@ -89,12 +77,37 @@ jobs:
           # success: grep -q exits at first match, tar dies on SIGPIPE.
           LISTING=$(tar -tzf "$TARBALL")
           grep -qx "package/dist/cli.js" <<< "$LISTING"
-          for platform in $(ls ../extraction/native/npm); do
-            grep -qx "package/dist/native/contextractor-extraction-native.${platform}.node" <<< "$LISTING"
+          grep -qx "package/dist/index.d.ts" <<< "$LISTING"
+          for LEGAL_FILE in LICENSE NOTICE THIRD-PARTY-NOTICES.txt; do
+            grep -qx "package/dist/$LEGAL_FILE" <<< "$LISTING"
+            tar -xOf "$TARBALL" "package/dist/$LEGAL_FILE" | cmp - "../../$LEGAL_FILE"
           done
-          echo "tarball OK: cli.js + $(ls ../extraction/native/npm | wc -l) native prebuilds"
-          # npm publish re-packs from this directory; keep one source of truth.
-          rm "$TARBALL"
+          if grep -Eq '\.node$|^package/dist/native/' <<< "$LISTING"; then exit 1; fi
+          grep -qxF "package/dist/index.js" <<< "$LISTING"
+          for file in README.md schema/*.json; do
+            tar -xOf "$TARBALL" "package/$file" | cmp - "$file"
+          done
+          tar -xzf "$TARBALL" -C "$RUNNER_TEMP"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync, readdirSync } from 'node:fs';
+          import { isBuiltin } from 'node:module';
+          import ts from 'typescript';
+          const root = process.env.RUNNER_TEMP + '/package/';
+          const pkg = JSON.parse(readFileSync(root + 'package.json', 'utf8'));
+          assert.equal(pkg.name, 'contextractor');
+          assert.equal('v' + pkg.version, process.env.GITHUB_REF_NAME);
+          assert(!pkg.devDependencies);
+          for (const spec of Object.values(pkg.dependencies)) assert(!/^(workspace|file):/.test(spec));
+          for (const file of readdirSync(root + 'dist').filter(name => name.endsWith('.js'))) {
+            const source = readFileSync(root + 'dist/' + file, 'utf8');
+            for (const { fileName } of ts.preProcessFile(source, true, true).importedFiles) {
+              if (isBuiltin(fileName) || fileName.startsWith('.')) continue;
+              const dependency = fileName.split('/').slice(0, fileName.startsWith('@') ? 2 : 1).join('/');
+              assert(Object.hasOwn(pkg.dependencies, dependency), fileName);
+            }
+          }
+          JS
 
       - name: Publish via OIDC trusted publishing
         working-directory: packages/standalone
@@ -102,4 +115,4 @@ jobs:
         # flag makes a provenance failure abort the publish instead of
         # silently shipping without attestation. Requires the `repository`
         # field in package.json to match this repo exactly.
-        run: npm publish --provenance
+        run: npm publish --provenance ./contextractor-*.tgz

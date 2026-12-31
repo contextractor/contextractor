@@ -1,7 +1,6 @@
 """Locate the bundled Node runtime and the shipped JS CLI.
 
-Python never loads the napi ``.node`` — Node does, when it runs ``cli.js``. This
-module only resolves filesystem paths:
+Python starts the JavaScript CLI with Node. This module resolves filesystem paths:
 
 * ``resolve_node`` — the Node binary from the ``nodejs-wheel-binaries`` dependency
   (or a ``CONTEXTRACTOR_NODE_PATH`` override).

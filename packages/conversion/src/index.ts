@@ -1,7 +1,7 @@
 /**
  * `@contextractor/conversion` — cleaned HTML in, output formats out.
  *
- * The extraction engine (`trafilaturacore`) returns exactly one artifact: a
+ * The extraction pipeline supplies one artifact: a
  * cleaned-HTML string. This package turns that string into Contextractor's
  * remaining formats, parsing it **once** and reusing the node:
  *
